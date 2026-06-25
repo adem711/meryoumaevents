@@ -35,6 +35,39 @@
   <link rel="icon" type="image/png" href="assets/New logo.png">
   <link rel="apple-touch-icon" href="assets/New logo.png">
 
+  <!-- DATE PICKER -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <style>
+    /* Flatpickr — dark gold theme */
+    .flatpickr-calendar {
+      background: #2a2318 !important;
+      border: 1px solid rgba(230,200,120,.2) !important;
+      box-shadow: 0 16px 48px rgba(0,0,0,.5) !important;
+      border-radius: 4px !important;
+      font-family: 'Jost', sans-serif !important;
+    }
+    .flatpickr-months { background: #211d16 !important; border-radius: 4px 4px 0 0; }
+    .flatpickr-month { color: #e6c878 !important; fill: #e6c878 !important; }
+    .flatpickr-current-month { color: #e6c878 !important; font-size: 15px !important; font-weight: 400 !important; }
+    .flatpickr-current-month select,
+    .flatpickr-current-month input.cur-year { color: #e6c878 !important; background: transparent !important; font-family: 'Jost', sans-serif !important; }
+    .flatpickr-prev-month, .flatpickr-next-month { fill: #e6c878 !important; color: #e6c878 !important; }
+    .flatpickr-prev-month:hover svg, .flatpickr-next-month:hover svg { fill: #c9a24b !important; }
+    .flatpickr-weekdays { background: #211d16 !important; }
+    .flatpickr-weekday { color: #9c8f74 !important; background: transparent !important; font-size: 11px !important; letter-spacing: .1em !important; }
+    .flatpickr-day { color: #ece7da !important; border-radius: 3px !important; }
+    .flatpickr-day:hover { background: rgba(230,200,120,.12) !important; border-color: transparent !important; }
+    .flatpickr-day.selected, .flatpickr-day.selected:hover {
+      background: #e6c878 !important; border-color: #e6c878 !important; color: #1a1408 !important;
+    }
+    .flatpickr-day.today { border-color: rgba(230,200,120,.4) !important; }
+    .flatpickr-day.today:hover { background: rgba(230,200,120,.12) !important; }
+    .flatpickr-day.flatpickr-disabled, .flatpickr-day.prevMonthDay, .flatpickr-day.nextMonthDay {
+      color: rgba(236,231,218,.25) !important;
+    }
+    .flatpickr-input { cursor: pointer !important; }
+  </style>
+
   <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -635,7 +668,7 @@
                 </div>
                 <div class="form-field full">
                   <label class="form-label" for="fdate">Date souhaitée</label>
-                  <input class="form-input" id="fdate" name="date" placeholder="jj / mm / aaaa" type="date" autocomplete="off">
+                  <input class="form-input" id="fdate" name="date" placeholder="Sélectionner une date" type="text" autocomplete="off" readonly>
                 </div>
                 <div class="form-field full">
                   <label class="form-label" for="fmsg">Votre projet</label>
@@ -890,6 +923,30 @@
     form.querySelectorAll('.form-input, .form-textarea').forEach(f => {
       f.addEventListener('input', () => f.classList.remove('error'));
     });
+
+    // Date picker — Flatpickr
+    const fpScript = document.createElement('script');
+    fpScript.src = 'https://cdn.jsdelivr.net/npm/flatpickr';
+    fpScript.onload = () => {
+      flatpickr('#fdate', {
+        dateFormat: 'd / m / Y',
+        minDate: 'today',
+        locale: {
+          firstDayOfWeek: 1,
+          weekdays: {
+            shorthand: ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],
+            longhand:  ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi']
+          },
+          months: {
+            shorthand: ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'],
+            longhand:  ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre']
+          }
+        },
+        disableMobile: false,
+        onChange: () => document.getElementById('fdate').classList.remove('error')
+      });
+    };
+    document.head.appendChild(fpScript);
   </script>
 </body>
 </html>
